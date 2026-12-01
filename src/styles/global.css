@@ -724,7 +724,8 @@ details[open] > summary .plus {
   aspect-ratio: 3 / 4;
   position: relative;
   overflow: hidden;
-  background: #d3d0c8;
+  isolation: isolate;
+  background: radial-gradient(ellipse at 48% 26%, #f1eee5, #ddd5c7);
 }
 .person-photo img {
   width: 100%;
@@ -734,6 +735,13 @@ details[open] > summary .plus {
   transition:
     filter 0.35s ease-out,
     transform 0.35s ease-out;
+}
+.person-photo .person-portrait {
+  position: absolute;
+  max-width: none;
+  height: auto;
+  mix-blend-mode: multiply;
+  filter: saturate(0.7) contrast(1.04);
 }
 .person-link {
   position: absolute;
@@ -1101,8 +1109,10 @@ details[open] > summary .plus {
     filter: saturate(1);
   }
   .person:hover img {
-    filter: grayscale(0);
     transform: scale(1.025);
+  }
+  .person:hover img:not(.person-portrait) {
+    filter: grayscale(0);
   }
 }
 @media (prefers-reduced-motion: reduce) {

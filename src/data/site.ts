@@ -22,6 +22,26 @@ export const tattooArtists = [
   { name: "Гульназ", role: "Тату-мастер", image: "gulnaz" },
   { name: "Николай", role: "Тату-мастер", image: "nikolay" },
 ];
+
+// Position and width of each original photo as percentages of its 3:4 frame.
+export const portraitFrames: Partial<
+  Record<string, [left: number, top: number, width: number]>
+> = {
+  alexander: [-17, -8.9, 139.2],
+  alfred: [-28.3, -20.1, 164.6],
+  anatoly: [-39.6, -14.4, 153.3],
+  azat: [-14.6, -3, 135.7],
+  denis: [-35.4, -9.1, 140.4],
+  dmitry: [-7.5, -4.3, 133.6],
+  elvina: [-26.4, -5.7, 129.9],
+  eva: [-0.3, 3.4, 113],
+  gulnaz: [-14.9, 0, 129],
+  ildar: [-24.2, -9.9, 169.2],
+  ilfat: [-7.1, -8.4, 124.5],
+  nikolay: [-4.9, 3.4, 112.6],
+  sasha: [-26.2, -16.3, 152.5],
+};
+
 export type Service = { name: string; price: string; description: string };
 export const barberServices: Service[] = [
   {

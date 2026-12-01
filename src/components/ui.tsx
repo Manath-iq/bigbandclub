@@ -1,5 +1,5 @@
 import type { ComponentProps, ReactNode } from "react";
-import { booking, url, type Service } from "../data/site";
+import { booking, portraitFrames, url, type Service } from "../data/site";
 
 export function Arrow({ diagonal = false }: { diagonal?: boolean }) {
   return (
@@ -151,33 +151,42 @@ export function Team({
 }) {
   return (
     <div className="team-grid">
-      {people.map((person) => (
-        <a
-          className="person"
-          href={contact}
-          key={person.name}
-          target="_blank"
-          rel="noopener noreferrer"
-          aria-label={`Записаться: ${person.name}, ${person.role}`}
-        >
-          <div className="person-photo">
-            <img
-              src={url(`images/original/${person.image}.webp`)}
-              alt={person.name}
-              width="600"
-              height="800"
-              loading="lazy"
-            />
-            <span className="person-link" aria-hidden="true">
-              ↗
-            </span>
-          </div>
-          <div className="person-caption">
-            <h3>{person.name}</h3>
-            <span>{person.role}</span>
-          </div>
-        </a>
-      ))}
+      {people.map((person) => {
+        const frame = portraitFrames[person.image];
+        return (
+          <a
+            className="person"
+            href={contact}
+            key={person.name}
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label={`Записаться: ${person.name}, ${person.role}`}
+          >
+            <div className="person-photo">
+              <img
+                src={url(`images/original/${person.image}.webp`)}
+                alt={person.name}
+                className={frame ? "person-portrait" : undefined}
+                style={frame && {
+                  left: `${frame[0]}%`,
+                  top: `${frame[1]}%`,
+                  width: `${frame[2]}%`,
+                }}
+                width="600"
+                height="800"
+                loading="lazy"
+              />
+              <span className="person-link" aria-hidden="true">
+                ↗
+              </span>
+            </div>
+            <div className="person-caption">
+              <h3>{person.name}</h3>
+              <span>{person.role}</span>
+            </div>
+          </a>
+        );
+      })}
     </div>
   );
 }
