@@ -1,4 +1,4 @@
-import { useRef, type ReactNode } from "react";
+import { useEffect, useRef, useState, type ReactNode } from "react";
 import { Arrow, Button } from "./ui";
 import { url, booking, telegram, maps, phone } from "../data/site";
 
@@ -15,6 +15,17 @@ const navigation = [
 export function Layout({ children }: { children: ReactNode }) {
   const menu = useRef<HTMLDialogElement>(null);
   const toggle = useRef<HTMLButtonElement>(null);
+  const [showBooking, setShowBooking] = useState(false);
+
+  useEffect(() => {
+    const intro = document.querySelector("main > section");
+    if (!intro) return;
+    const observer = new IntersectionObserver(([entry]) => {
+      setShowBooking(!entry.isIntersecting);
+    });
+    observer.observe(intro);
+    return () => observer.disconnect();
+  }, []);
 
   function openMenu() {
     menu.current?.showModal();
@@ -81,6 +92,7 @@ export function Layout({ children }: { children: ReactNode }) {
         ref={menu}
         id="mobile-menu"
         className="mobile-menu"
+        aria-labelledby="menu-title"
         onClose={onMenuClosed}
         onClick={(event) => {
           if (event.target === event.currentTarget) closeMenu();
@@ -88,7 +100,7 @@ export function Layout({ children }: { children: ReactNode }) {
       >
         <div className="menu-content">
           <div className="menu-top">
-            <span>BIG BANG CLUB</span>
+            <span id="menu-title">BIG BANG CLUB</span>
             <button
               className="menu-close"
               aria-label="Закрыть меню"
@@ -116,23 +128,21 @@ export function Layout({ children }: { children: ReactNode }) {
       <main id="main">{children}</main>
       <footer id="contacts" className="footer">
         <div className="footer-top">
-          <span className="eyebrow">ТВОЙ СЛЕДУЮЩИЙ ШАГ</span>
-          <span>НИЖНЕКАМСК · С 2019</span>
+          <span className="eyebrow">НЕ ОТКЛАДЫВАЙ НА ПОТОМ</span>
+          <span>ТВОЁ КРЕСЛО ЖДЁТ.</span>
         </div>
         <div className="footer-heading">
           <h2>
-            УВИДИМСЯ
-            <br />В <em>КЛУБЕ.</em>
+            <a
+              className="footer-booking"
+              href={booking}
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label="Записаться в BIG BANG"
+            >
+              ЗАПИСАТЬСЯ <Arrow diagonal />
+            </a>
           </h2>
-          <a
-            className="round-cta"
-            href={booking}
-            target="_blank"
-            rel="noopener noreferrer"
-            aria-label="Записаться в BIG BANG"
-          >
-            <Arrow diagonal />
-          </a>
         </div>
         <div className="contact-grid">
           <div>
@@ -174,15 +184,20 @@ export function Layout({ children }: { children: ReactNode }) {
           ИП Макаров Владислав Валерьевич · ИНН 165126388127 · ОГРНИП
           319169000074752
         </p>
+        <div className="footer-wordmark" aria-hidden="true">
+          BIG BANG<span>CLUB</span>
+        </div>
       </footer>
-      <a
-        className="mobile-booking"
-        href={booking}
-        target="_blank"
-        rel="noopener noreferrer"
-      >
-        Выбрать время <Arrow diagonal />
-      </a>
+      {showBooking ? (
+        <a
+          className="mobile-booking"
+          href={booking}
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          Выбрать время <Arrow diagonal />
+        </a>
+      ) : null}
     </>
   );
 }

@@ -1,36 +1,45 @@
+import { useState } from "react";
 import {
   Arrow,
   Button,
   EditorialImage,
   PriceList,
-  SectionHeading,
   Team,
 } from "../components/ui";
-import { barbers, barberServices, booking, maps, url } from "../data/site";
+import {
+  barbers,
+  barberServices,
+  tattooServices,
+  piercingServices,
+  booking,
+  telegram,
+  maps,
+  url,
+} from "../data/site";
 
 const directions = [
   {
-    title: "БАРБЕРШОП",
-    caption: "Точная форма. Твой характер.",
-    price: "Стрижки от 1 300 ₽",
+    title: "Барбершоп",
+    description: "Стрижки, борода, уход",
+    price: "от 1 300 ₽",
     href: "barbershop/",
     image: "service-haircut",
     fallback: "work",
-    alt: "Мужская стрижка с плавным переходом у виска и затылка",
+    alt: "Форма мужской стрижки крупным планом",
   },
   {
-    title: "ТАТУ",
-    caption: "Истории, которые остаются.",
-    price: "От 3 000 ₽",
+    title: "Тату",
+    description: "Твоя идея. Почерк мастера.",
+    price: "от 3 000 ₽",
     href: "tattoo/",
     image: "service-tattoo",
     fallback: "interior",
-    alt: "Тату-машинка и расходники в закрытых упаковках",
+    alt: "Тату-машинка и стерильные расходники",
   },
   {
-    title: "ПИРСИНГ",
-    caption: "Маленькая деталь. Большая разница.",
-    price: "От 800 ₽",
+    title: "Пирсинг",
+    description: "Акцент, который решает",
+    price: "от 800 ₽",
     href: "piercing/",
     image: "service-piercing",
     fallback: "club",
@@ -38,284 +47,365 @@ const directions = [
   },
 ];
 
+const priceGroups = [
+  {
+    name: "Барбершоп",
+    services: barberServices.slice(0, 6),
+    href: "barbershop/",
+    contact: booking,
+  },
+  {
+    name: "Тату",
+    services: tattooServices,
+    href: "tattoo/",
+    contact: telegram,
+  },
+  {
+    name: "Пирсинг",
+    services: piercingServices.slice(0, 6),
+    href: "piercing/",
+    contact: telegram,
+  },
+];
+
+function ServiceExplorer() {
+  const [active, setActive] = useState(0);
+
+  return (
+    <section className="service-explorer section" id="directions">
+      <div className="explorer-heading" data-reveal>
+        <span className="eyebrow">ВЫБИРАЙ НАПРАВЛЕНИЕ</span>
+        <h2>
+          ЧТО БУДЕМ
+          <br />
+          ДЕЛАТЬ<span className="red-text">?</span>
+        </h2>
+        <p>
+          Одна дверь. Разные способы
+          <br />
+          посмотреть на себя по-новому.
+        </p>
+      </div>
+      <div className="explorer-grid">
+        <div className="service-index">
+          {directions.map((direction, index) => (
+            <a
+              key={direction.title}
+              className={`service-index-link ${active === index ? "is-active" : ""}`}
+              href={url(direction.href)}
+              onMouseEnter={() => setActive(index)}
+              onFocus={() => setActive(index)}
+            >
+              <span className="service-index-number">0{index + 1}</span>
+              <div>
+                <h3>{direction.title}</h3>
+                <span>{direction.description}</span>
+              </div>
+              <span className="service-index-price">{direction.price}</span>
+              <span className="service-index-arrow">
+                <Arrow diagonal />
+              </span>
+            </a>
+          ))}
+          <a className="removal-link" href={url("removal/")}>
+            Или начнём с чистого листа{" "}
+            <span>
+              Удаление тату <Arrow diagonal />
+            </span>
+          </a>
+        </div>
+        <div className="service-preview" aria-hidden="true">
+          {directions.map((direction, index) => (
+            <div
+              className={`service-preview-frame ${active === index ? "is-active" : ""}`}
+              key={direction.image}
+            >
+              <EditorialImage
+                name={direction.image}
+                fallback={direction.fallback}
+                alt=""
+                width={800}
+                height={1000}
+              />
+            </div>
+          ))}
+          <span className="preview-caption">
+            BIG BANG / {directions[active].title.toUpperCase()}
+          </span>
+          <span className="preview-counter">
+            0{active + 1}
+            <span> / 03</span>
+          </span>
+        </div>
+      </div>
+    </section>
+  );
+}
+
+function ClubPrices() {
+  const [active, setActive] = useState(0);
+  const group = priceGroups[active];
+
+  return (
+    <section className="prices-stage section" id="prices">
+      <div className="prices-heading" data-reveal>
+        <span className="eyebrow">БЕЗ СЮРПРИЗОВ</span>
+        <h2>
+          УСЛУГИ.
+          <br />
+          <span>И ЦЕНЫ.</span>
+        </h2>
+        <p>
+          Выбери своё. А детали
+          <br />
+          мы обсудим перед началом.
+        </p>
+        <div className="prices-detail-photo">
+          <EditorialImage
+            name="service-beard"
+            fallback="atmosphere"
+            alt="Аккуратная форма и контур бороды"
+            width={600}
+            height={750}
+          />
+        </div>
+      </div>
+      <div className="prices-content">
+        <div
+          className="price-filters"
+          role="group"
+          aria-label="Направление услуг"
+        >
+          {priceGroups.map((item, index) => (
+            <button
+              key={item.name}
+              aria-pressed={active === index}
+              onClick={() => setActive(index)}
+            >
+              {item.name}
+              <span>0{index + 1}</span>
+            </button>
+          ))}
+        </div>
+        <div className="price-content" key={group.name}>
+          <PriceList services={group.services} contact={group.contact} />
+        </div>
+        <div className="prices-bottom">
+          <p className="fine-print">
+            Стоимость зависит от услуги и мастера.
+            <br />
+            Актуальная цена — при записи.
+          </p>
+          <a className="text-link" href={url(group.href)}>
+            Полный прайс <Arrow diagonal />
+          </a>
+        </div>
+        <Button href={group.contact} target="_blank" rel="noopener noreferrer">
+          {active === 0 ? "Выбрать время" : "Обсудить с мастером"}
+        </Button>
+      </div>
+    </section>
+  );
+}
+
 export function Home() {
   return (
     <>
-      <section className="hero" aria-labelledby="hero-title">
+      <section className="club-hero" aria-labelledby="hero-title">
         <div className="hero-topline">
-          <span>БАРБЕРШОП & ТАТУ-СТУДИЯ</span>
-          <span>ЭСТ. 2019 / НИЖНЕКАМСК</span>
+          <span>БАРБЕРШОП + ТАТУ-СТУДИЯ</span>
+          <span>НИЖНЕКАМСК, СЮЮМБИКЕ, 7</span>
         </div>
-        <div className="hero-grid">
-          <div className="hero-copy">
-            <span className="hero-label">
-              <span className="tiny-star" aria-hidden="true">
-                ✳
-              </span>{" "}
-              МЕСТО, ГДЕ ТЫ — ЭТО ТЫ
+        <div className="hero-stage">
+          <h1 className="club-title" id="hero-title">
+            <span>BIG</span>
+            <span>
+              BANG<span className="club-title-dot">.</span>
             </span>
-            <h1 id="hero-title">
-              <span className="title-line">
-                <span>ТВОЙ СТИЛЬ.</span>
-              </span>
-              <span className="title-line">
-                <span className="red-text">ТВОЙ</span>
-              </span>
-              <span className="title-line">
-                <span className="red-text">ХАРАКТЕР.</span>
-              </span>
-            </h1>
-            <div className="hero-bottom">
-              <p>
-                Хорошая стрижка. Тату со смыслом.
-                <br />И свои люди — по ту сторону зеркала.
-              </p>
-              <Button href={booking} target="_blank" rel="noopener noreferrer">
-                Записаться в клуб
-              </Button>
-            </div>
-          </div>
-          <div className="hero-visual">
+            <span className="sr-only">
+              {" "}
+              club — барбершоп и тату в Нижнекамске
+            </span>
+          </h1>
+          <div className="hero-portrait">
             <EditorialImage
               name="hero-desktop"
               fallback="atmosphere"
-              alt="Мужской портрет с короткой стрижкой и бородой"
+              alt="Мужская стрижка и оформление бороды"
               width={1120}
               height={1400}
               eager
             />
-            <div className="hero-image-shade" />
-            <span className="image-index">01 — BIG BANG PEOPLE</span>
-            <div className="image-caption">
-              <span>
-                БОЛЬШЕ,
-                <br />
-                ЧЕМ СТРИЖКА.
-              </span>
-              <a href={url("nac/")} className="image-link" aria-label="О клубе">
-                <Arrow diagonal />
-              </a>
-            </div>
           </div>
+          <div className="hero-caption">
+            <p>
+              Стрижём. Бьём тату.
+              <br />
+              Собираем своих с 2019 года.
+            </p>
+            <Button href={booking} target="_blank" rel="noopener noreferrer">
+              Записаться в клуб
+            </Button>
+          </div>
+          <span className="hero-vertical" aria-hidden="true">
+            BE YOURSELF. / BIG BANG CLUB
+          </span>
+          <a className="hero-club-photo" href={url("nac/")}>
+            <img
+              src={url("images/original/hall.webp")}
+              alt="Зона отдыха в BIG BANG club"
+              width={1000}
+              height={1333}
+            />
+            <span>
+              МЕСТО ДЛЯ СВОИХ <Arrow diagonal />
+            </span>
+          </a>
+          <span className="hero-edition">СТИЛЬ НЕ ПО ШАБЛОНУ.</span>
         </div>
         <div className="hero-footnote">
           <a href="#directions">
-            ОТКРОЙ СВОЙ BIG BANG <span aria-hidden="true">↓</span>
+            ЗАГЛЯНИ ВНУТРЬ <span aria-hidden="true">↓</span>
           </a>
-          <span>СТРИЖКИ · БОРОДА · ТАТУ · ПИРСИНГ</span>
-          <span>01 / 06</span>
+          <span>СТРИЖКИ / БОРОДА / ТАТУ / ПИРСИНГ</span>
+          <span>10:00–21:00</span>
         </div>
       </section>
 
-      <section id="directions" className="section directions">
-        <SectionHeading number="01" label="ВЫБИРАЙ СВОЁ">
-          ОДИН КЛУБ.
-          <br />
-          <span className="muted-heading">МНОГО СПОСОБОВ БЫТЬ СОБОЙ.</span>
-        </SectionHeading>
-        <div className="directions-grid">
-          {directions.map((direction, index) => (
-            <a
-              className="direction-card"
-              href={url(direction.href)}
-              key={direction.title}
-              data-reveal
-            >
-              <div className="direction-photo">
-                <EditorialImage
-                  name={direction.image}
-                  fallback={direction.fallback}
-                  alt={direction.alt}
-                  width={800}
-                  height={1000}
-                />
-                <span className="direction-index">0{index + 1}</span>
-                <span className="direction-arrow">
-                  <Arrow diagonal />
-                </span>
-              </div>
-              <div className="direction-info">
-                <h3>{direction.title}</h3>
-                <span>{direction.price}</span>
-              </div>
-              <p>{direction.caption}</p>
-            </a>
-          ))}
+      <div className="club-ribbon" aria-hidden="true">
+        <div>
+          БЫТЬ СОБОЙ <span>×</span> BIG BANG CLUB <span>×</span> БЫТЬ СОБОЙ{" "}
+          <span>×</span> BIG BANG CLUB <span>×</span>
         </div>
-        <a className="removal-link" href={url("removal/")}>
-          <span>Хочется начать с чистого листа?</span>
-          <strong>
-            Удаление татуировок <Arrow diagonal />
-          </strong>
-        </a>
-      </section>
+      </div>
 
-      <section className="manifesto" aria-labelledby="manifesto-title">
-        <div className="manifesto-side">
-          <span className="eyebrow">02 / НАШ ХАРАКТЕР</span>
-          <span className="big-asterisk" aria-hidden="true">
-            ✳
-          </span>
-          <span>
-            НЕ ПОД КОПИРКУ.
-            <br />
-            ПОД ТЕБЯ.
-          </span>
+      <ServiceExplorer />
+
+      <section className="club-space">
+        <div className="space-heading">
+          <span className="eyebrow">ЭТО BIG BANG</span>
+          <span>ЗА ДВЕРЬЮ НА СЮЮМБИКЕ, 7</span>
         </div>
-        <div className="manifesto-copy">
-          <h2 id="manifesto-title" data-reveal>
-            МЫ НЕ МЕНЯЕМ
-            <br />
-            ТЕБЯ. <span>МЫ ПОМОГАЕМ</span>
-            <br />
-            БЫТЬ СОБОЙ.
-          </h2>
-          <div className="manifesto-bottom">
+        <div className="space-grid">
+          <div className="space-images">
+            <div className="space-main">
+              <img
+                src={url("images/original/club-detail.webp")}
+                alt="Барберское кресло и рабочее место в BIG BANG"
+                width={1000}
+                height={1333}
+                loading="lazy"
+              />
+            </div>
+            <figure className="space-inset">
+              <img
+                src={url("images/original/lounge.webp")}
+                alt="Инструменты на рабочем месте барбера BIG BANG"
+                width={1800}
+                height={1350}
+                loading="lazy"
+              />
+              <figcaption>ИНСТРУМЕНТЫ НАШЕГО РЕМЕСЛА</figcaption>
+            </figure>
+          </div>
+          <div className="space-copy">
+            <h2 data-reveal>
+              ЗА СТРИЖКОЙ.
+              <br />
+              <span>ЗА ТАТУ.</span>
+              <br />К СВОИМ.
+            </h2>
             <p>
-              В BIG BANG приходят за стрижкой, а остаются за атмосферой. Здесь
-              можно выдохнуть, выпить кофе и довериться мастеру. Без лишнего
-              пафоса. Среди своих.
+              Кожа кресел, графика на стенах, кофе и разговоры. Здесь барберинг
+              встречается с тату-культурой, а знакомство с мастером не
+              заканчивается у зеркала.
             </p>
-            <Button className="outline light" href={url("nac/")}>
-              Ближе к клубу
-            </Button>
+            <p>Приходи с идеей. Или просто заходи — разберёмся вместе.</p>
+            <a className="text-link" href={url("nac/")}>
+              Познакомиться с клубом <Arrow diagonal />
+            </a>
           </div>
         </div>
+        <div className="space-sign" aria-hidden="true">
+          СЮЮМБИКЕ, 7. BIG BANG.
+        </div>
       </section>
 
-      <section className="section prices-section">
-        <SectionHeading
-          number="03"
-          label="ВСЁ ПО ДЕЛУ"
-          link={{ href: url("barbershop/"), text: "Все услуги" }}
-        >
-          ХОРОШАЯ СТРИЖКА.
-          <br />
-          <span className="muted-heading">ПОНЯТНАЯ ЦЕНА.</span>
-        </SectionHeading>
-        <div className="prices-layout">
-          <div className="prices-intro">
-            <span className="small-label">БАРБЕРИНГ</span>
-            <p>
-              От свежего фейда до привычной классики. Найдём форму, которая
-              подходит именно тебе.
-            </p>
-            <div className="price-note">
-              Мытьё и укладка
+      <ClubPrices />
+
+      <section className="home-team section">
+        <div className="team-heading" data-reveal>
+          <div>
+            <span className="eyebrow">ЗНАКОМЬСЯ</span>
+            <h2>
+              НАШИ.
               <br />
-              включены в стрижку.
-            </div>
-            <a href={url("barbershop/")} className="text-link">
-              Смотреть весь прайс <Arrow diagonal />
-            </a>
+              <span>ТВОИ.</span>
+            </h2>
           </div>
           <div>
-            <PriceList services={barberServices.slice(0, 6)} />
-            <p className="fine-print">
-              Стоимость зависит от категории мастера. Итоговая цена — при
-              записи.
+            <p>
+              Те самые люди по ту сторону зеркала.
+              <br />
+              Выбирай мастера, с которым на одной волне.
             </p>
+            <a className="text-link" href={url("mastera/")}>
+              Барберы и тату-мастера <Arrow diagonal />
+            </a>
           </div>
         </div>
-      </section>
-
-      <section className="club-scene">
-        <img
-          src={url("images/original/interior.webp")}
-          alt="Интерьер BIG BANG club с работами на стенах"
-          width={1000}
-          height={1333}
-          loading="lazy"
-        />
-        <div className="scene-overlay" />
-        <div className="scene-content">
-          <span className="eyebrow">ТВОЁ МЕСТО В ГОРОДЕ</span>
-          <h2>
-            ЗАХОДИ.
-            <br />
-            ТЫ <em>СВОЙ.</em>
-          </h2>
-          <a className="text-link" href={url("nac/")}>
-            Внутри BIG BANG <Arrow diagonal />
-          </a>
-        </div>
-        <span className="scene-address">
-          НИЖНЕКАМСК
-          <br />
-          СЮЮМБИКЕ, 7
-        </span>
-      </section>
-
-      <section className="section team-section">
-        <SectionHeading
-          number="04"
-          label="ЛЮДИ КЛУБА"
-          link={{ href: url("mastera/"), text: "Вся команда" }}
-        >
-          В ХОРОШИХ РУКАХ.
-        </SectionHeading>
         <Team people={barbers.slice(0, 4)} />
-        <p className="team-note">
-          У каждого свой почерк. У всех — внимание к тебе.
-        </p>
       </section>
 
-      <section className="education-teaser">
-        <div className="education-copy">
-          <span className="eyebrow">05 / ПЕРЕДАЁМ ОПЫТ</span>
-          <h2 data-reveal>
-            ТЕПЕРЬ
-            <br />
-            <span>ТВОЯ ОЧЕРЕДЬ</span>
-            <br />
-            СОЗДАВАТЬ.
-          </h2>
-          <p>
-            Барберинг и тату с нуля. От первого знакомства с инструментом — к
-            практике под руководством мастера.
-          </p>
-          <Button className="dark" href={url("obuchenie/")}>
-            Выбрать обучение
-          </Button>
-        </div>
-        <div className="education-photo">
+      <section className="academy-banner">
+        <div className="academy-art">
           <EditorialImage
-            name="education-wide"
-            fallback="anatoly"
-            alt="Тренировочная голова, расчёски и ножницы для барберинга"
-            width={1536}
-            height={1024}
+            name="tools-wide"
+            fallback="lounge"
+            alt="Инструменты барбера"
+            width={1600}
+            height={900}
           />
-          <div className="education-tag">
-            BIG BANG
+          <span>BIG BANG / ОБУЧЕНИЕ</span>
+        </div>
+        <div className="academy-copy">
+          <span className="eyebrow">С ДРУГОЙ СТОРОНЫ КРЕСЛА</span>
+          <h2 data-reveal>
+            ПЕРЕДАЁМ
             <br />
-            <strong>ACADEMY</strong>
-            <span>ТЕОРИЯ + ПРАКТИКА</span>
-          </div>
+            РЕМЕСЛО.
+          </h2>
+          <p>
+            Барберинг и тату с нуля.
+            <br />
+            Теория, практика и мастера рядом.
+          </p>
+          <Button href={url("obuchenie/")}>Хочу научиться</Button>
         </div>
       </section>
 
-      <section className="reviews-section section">
-        <span className="eyebrow">06 / СЛОВО ГОСТЯМ</span>
+      <section className="club-reviews section">
+        <span className="review-bracket" aria-hidden="true">
+          [
+        </span>
         <div>
+          <span className="eyebrow">РЕПУТАЦИЯ СКЛАДЫВАЕТСЯ ИЗ ВСТРЕЧ</span>
           <h2>
-            РЕПУТАЦИЯ —<br />В ДЕТАЛЯХ.
+            КАК ЭТО БЫЛО?
+            <br />
+            СПРОСИ У НАШИХ.
           </h2>
-          <p>
-            Лучше нас о клубе расскажут те, кто уже побывал в кресле. Читай
-            впечатления гостей и делись своими.
-          </p>
           <a
             className="text-link"
             href={maps}
             target="_blank"
             rel="noopener noreferrer"
           >
-            Отзывы на Яндекс Картах <Arrow diagonal />
+            Гости о BIG BANG на Яндекс Картах <Arrow diagonal />
           </a>
         </div>
-        <span className="review-mark" aria-hidden="true">
-          “
+        <span className="review-bracket" aria-hidden="true">
+          ]
         </span>
       </section>
     </>

@@ -7,50 +7,71 @@ export function initializeMotion(root: HTMLElement) {
   const media = gsap.matchMedia();
   media.add("(prefers-reduced-motion: no-preference)", () => {
     const context = gsap.context(() => {
-      if (root.querySelector(".hero")) {
+      if (root.querySelector(".club-hero")) {
         gsap
           .timeline({ defaults: { ease: "power3.out" } })
-          .from(".title-line > span", {
-            yPercent: 110,
-            duration: 0.9,
-            stagger: 0.09,
+          .from(".club-title > span:not(.sr-only)", {
+            y: 65,
+            opacity: 0,
+            duration: 1,
+            stagger: 0.1,
           })
-          .from(".hero-visual", { opacity: 0, y: 28, duration: 0.9 }, 0.12)
-          .from(".hero-bottom", { opacity: 0, y: 16, duration: 0.5 }, 0.5);
+          .from(
+            ".hero-portrait",
+            { opacity: 0, scale: 1.06, duration: 1.15 },
+            0.15,
+          )
+          .from(".hero-caption", { y: 20, opacity: 0, duration: 0.55 }, 0.45)
+          .from(
+            ".hero-club-photo",
+            { y: 40, rotation: -5, opacity: 0, duration: 0.8 },
+            0.5,
+          );
       }
 
       gsap.utils.toArray<HTMLElement>("[data-reveal]").forEach((element) => {
         gsap.from(element, {
-          y: 32,
+          y: 28,
           opacity: 0,
-          duration: 0.75,
+          duration: 0.7,
           ease: "power2.out",
           scrollTrigger: { trigger: element, start: "top 92%", once: true },
         });
       });
 
-      const scene = root.querySelector(".club-scene img");
-      if (scene)
-        gsap.fromTo(
-          scene,
-          { yPercent: -7 },
-          {
-            yPercent: 7,
-            ease: "none",
-            scrollTrigger: {
-              trigger: ".club-scene",
-              start: "top bottom",
-              end: "bottom top",
-              scrub: true,
-            },
+      // The overlapping photographs settle together as the section comes into view.
+      const inset = root.querySelector(".space-inset");
+      if (inset) {
+        gsap.from(inset, {
+          rotation: 0,
+          y: 70,
+          duration: 0.9,
+          ease: "power3.out",
+          scrollTrigger: {
+            trigger: ".space-images",
+            start: "top 72%",
+            once: true,
           },
-        );
+        });
+      }
     }, root);
 
-    const refresh = () => ScrollTrigger.refresh();
+    let active = true;
+    let refreshFrame = 0;
+    const refresh = () => {
+      if (active) ScrollTrigger.refresh();
+    };
     document.fonts.ready.then(refresh);
     window.addEventListener("load", refresh, { once: true });
+    const observer = new ResizeObserver(() => {
+      cancelAnimationFrame(refreshFrame);
+      refreshFrame = requestAnimationFrame(refresh);
+    });
+    observer.observe(root);
     return () => {
+      active = false;
+      observer.disconnect();
+      cancelAnimationFrame(refreshFrame);
       context.revert();
       window.removeEventListener("load", refresh);
     };

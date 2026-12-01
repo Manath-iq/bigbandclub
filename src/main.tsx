@@ -1,8 +1,7 @@
 import { StrictMode } from "react";
 import { createRoot, hydrateRoot } from "react-dom/client";
 import "@fontsource-variable/golos-text";
-import "@fontsource/oswald/latin-600.css";
-import "@fontsource/oswald/cyrillic-600.css";
+import "@fontsource-variable/unbounded";
 import "./styles/global.css";
 import { App } from "./App";
 
