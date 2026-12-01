@@ -1,0 +1,8 @@
+node_modules/
+dist/
+.prerender/
+.DS_Store
+.env
+.env.*
+!.env.example
+design/assets/generated/source/
