@@ -93,11 +93,6 @@ export function Home() {
                 <Arrow diagonal />
               </a>
             </div>
-            <span className="hero-stamp">
-              BE YOURSELF.
-              <br />
-              WE’LL DO THE REST.
-            </span>
           </div>
         </div>
         <div className="hero-footnote">
