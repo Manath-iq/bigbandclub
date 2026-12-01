@@ -352,7 +352,12 @@ p {
   position: absolute;
   object-fit: cover;
   object-position: center 35%;
+}
+.hero-visual img:not([data-editorial]) {
   filter: saturate(0.5);
+}
+.hero-visual img[data-editorial] {
+  object-position: center 12%;
 }
 .hero-image-shade {
   position: absolute;
@@ -455,10 +460,12 @@ p {
   width: 100%;
   height: 100%;
   object-fit: cover;
-  filter: saturate(0.45);
   transition:
     transform 0.5s ease-out,
     filter 0.5s ease-out;
+}
+.direction-photo img:not([data-editorial]) {
+  filter: saturate(0.45);
 }
 .direction-index {
   position: absolute;
@@ -573,6 +580,22 @@ p {
   display: grid;
   grid-template-columns: 1fr 2.2fr;
   gap: 9%;
+}
+@media (min-width: 761px) {
+  .barbershop-prices:has(.barbershop-beard) {
+    display: grid;
+    grid-template-columns: minmax(0, 2.2fr) minmax(0, 1fr);
+    align-items: start;
+    gap: clamp(24px, 5vw, 72px);
+  }
+}
+.barbershop-beard,
+.barbershop-tools {
+  width: 100%;
+  height: auto;
+}
+.barbershop-tools {
+  margin-top: clamp(28px, 5vw, 72px);
 }
 .prices-intro {
   max-width: 300px;
@@ -773,6 +796,8 @@ details[open] > summary .plus {
   width: 100%;
   object-fit: cover;
   position: absolute;
+}
+.education-photo img:not([data-editorial]) {
   filter: grayscale(1);
 }
 .education-tag {
@@ -948,6 +973,8 @@ details[open] > summary .plus {
   width: 100%;
   height: 100%;
   object-fit: cover;
+}
+.page-intro-image img:not([data-editorial]) {
   filter: saturate(0.5);
 }
 .soft-section {
@@ -1069,6 +1096,8 @@ details[open] > summary .plus {
   }
   .direction-card:hover img {
     transform: scale(1.035);
+  }
+  .direction-card:hover img:not([data-editorial]) {
     filter: saturate(1);
   }
   .person:hover img {
@@ -1293,6 +1322,9 @@ details[open] > summary .plus {
   .prices-layout {
     grid-template-columns: 1fr;
     gap: 32px;
+  }
+  .barbershop-beard {
+    margin-top: 32px;
   }
   .prices-intro {
     max-width: none;

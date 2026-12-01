@@ -41,11 +41,13 @@ export function EditorialImage({
   ...props
 }: {
   name: string;
-  fallback: string;
+  fallback?: string;
   alt: string;
   eager?: boolean;
 } & Omit<ComponentProps<"img">, "src" | "alt">) {
   const generated = __EDITORIAL_IMAGES__.includes(`${name}.webp`);
+  if (!generated && !fallback) return null;
+
   const source = generated
     ? `images/editorial/${name}.webp`
     : `images/original/${fallback}.webp`;
@@ -54,8 +56,9 @@ export function EditorialImage({
       {...props}
       src={url(source)}
       alt={alt}
+      data-editorial={generated ? "" : undefined}
       loading={eager ? "eager" : "lazy"}
-      fetchPriority={eager ? "high" : "auto"}
+      fetchPriority={eager ? "high" : undefined}
     />
   );
   if (
@@ -67,6 +70,8 @@ export function EditorialImage({
         <source
           media="(max-width: 760px)"
           srcSet={url("images/editorial/hero-mobile.webp")}
+          width={1050}
+          height={1400}
         />
         {image}
       </picture>

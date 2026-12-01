@@ -24,12 +24,14 @@ export function PageIntro({
   title,
   children,
   image,
+  imageAlt = label,
   fallback = "atmosphere",
 }: {
   label: string;
   title: ReactNode;
   children: ReactNode;
   image?: string;
+  imageAlt?: string;
   fallback?: string;
 }) {
   return (
@@ -46,7 +48,7 @@ export function PageIntro({
           <EditorialImage
             name={image}
             fallback={fallback}
-            alt={label}
+            alt={imageAlt}
             width={1000}
             height={1200}
             eager
@@ -70,6 +72,7 @@ export function Barbershop() {
           </>
         }
         image="service-haircut"
+        imageAlt="Мужская стрижка с плавным переходом у виска и затылка"
         fallback="work"
       >
         <p>
@@ -84,11 +87,29 @@ export function Barbershop() {
         <SectionHeading number="01" label="УСЛУГИ И ЦЕНЫ">
           НИЧЕГО ЛИШНЕГО.
         </SectionHeading>
-        <PriceList services={barberServices} />
-        <p className="fine-print">
-          Цена зависит от категории мастера. Актуальная стоимость и доступное
-          время указаны в онлайн-записи.
-        </p>
+        <div className="barbershop-prices">
+          <div>
+            <PriceList services={barberServices} />
+            <p className="fine-print">
+              Цена зависит от категории мастера. Актуальная стоимость и доступное
+              время указаны в онлайн-записи.
+            </p>
+          </div>
+          <EditorialImage
+            name="service-beard"
+            className="barbershop-beard"
+            alt="Аккуратная короткая борода крупным планом"
+            width={1120}
+            height={1400}
+          />
+        </div>
+        <EditorialImage
+          name="tools-wide"
+          className="barbershop-tools"
+          alt="Машинка для стрижки, расчёска, полотенце и банка стайлинга"
+          width={1664}
+          height={936}
+        />
       </section>
       <section className="section soft-section">
         <SectionHeading number="02" label="ТВОЙ МАСТЕР">
@@ -138,6 +159,7 @@ export function Tattoo() {
           </>
         }
         image="service-tattoo"
+        imageAlt="Тату-машинка и расходники в закрытых упаковках"
         fallback="interior"
       >
         <p>
@@ -211,6 +233,7 @@ export function Piercing() {
           </>
         }
         image="service-piercing"
+        imageAlt="Титановые украшения для пирсинга"
         fallback="club"
       >
         <p>
@@ -474,6 +497,7 @@ export function Education() {
           </>
         }
         image="education-wide"
+        imageAlt="Тренировочная голова, расчёски и ножницы для барберинга"
         fallback="anatoly"
       >
         <p>

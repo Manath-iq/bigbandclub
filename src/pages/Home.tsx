@@ -16,6 +16,7 @@ const directions = [
     href: "barbershop/",
     image: "service-haircut",
     fallback: "work",
+    alt: "Мужская стрижка с плавным переходом у виска и затылка",
   },
   {
     title: "ТАТУ",
@@ -24,6 +25,7 @@ const directions = [
     href: "tattoo/",
     image: "service-tattoo",
     fallback: "interior",
+    alt: "Тату-машинка и расходники в закрытых упаковках",
   },
   {
     title: "ПИРСИНГ",
@@ -32,6 +34,7 @@ const directions = [
     href: "piercing/",
     image: "service-piercing",
     fallback: "club",
+    alt: "Титановые украшения для пирсинга",
   },
 ];
 
@@ -76,9 +79,9 @@ export function Home() {
             <EditorialImage
               name="hero-desktop"
               fallback="atmosphere"
-              alt="Мужская стрижка — BIG BANG club"
-              width={1080}
-              height={1350}
+              alt="Мужской портрет с короткой стрижкой и бородой"
+              width={1120}
+              height={1400}
               eager
             />
             <div className="hero-image-shade" />
@@ -122,13 +125,7 @@ export function Home() {
                 <EditorialImage
                   name={direction.image}
                   fallback={direction.fallback}
-                  alt={
-                    direction.title === "БАРБЕРШОП"
-                      ? "Мужская стрижка"
-                      : direction.title === "ТАТУ"
-                        ? "Тату-направление BIG BANG"
-                        : "BIG BANG club"
-                  }
+                  alt={direction.alt}
                   width={800}
                   height={1000}
                 />
@@ -285,9 +282,9 @@ export function Home() {
           <EditorialImage
             name="education-wide"
             fallback="anatoly"
-            alt="Обучение в BIG BANG club"
-            width={1000}
-            height={1200}
+            alt="Тренировочная голова, расчёски и ножницы для барберинга"
+            width={1536}
+            height={1024}
           />
           <div className="education-tag">
             BIG BANG
