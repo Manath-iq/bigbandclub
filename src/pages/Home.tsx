@@ -1,4 +1,5 @@
 import { useState } from "react";
+import "../styles/home.css";
 import {
   Arrow,
   Button,
@@ -8,6 +9,7 @@ import {
 } from "../components/ui";
 import {
   barbers,
+  tattooArtists,
   barberServices,
   tattooServices,
   piercingServices,
@@ -160,15 +162,6 @@ function ClubPrices() {
           <br />
           мы обсудим перед началом.
         </p>
-        <div className="prices-detail-photo">
-          <EditorialImage
-            name="service-beard"
-            fallback="atmosphere"
-            alt="Аккуратная форма и контур бороды"
-            width={600}
-            height={750}
-          />
-        </div>
       </div>
       <div className="prices-content">
         <div
@@ -210,64 +203,74 @@ function ClubPrices() {
 export function Home() {
   return (
     <>
-      <section className="club-hero" aria-labelledby="hero-title">
-        <div className="hero-topline">
-          <span>БАРБЕРШОП + ТАТУ-СТУДИЯ</span>
-          <span>НИЖНЕКАМСК, СЮЮМБИКЕ, 7</span>
+      <section className="poster-hero" aria-labelledby="hero-title">
+        <div className="poster-kicker">
+          <span>БАРБЕРШОП × ТАТУ-СТУДИЯ</span>
+          <span>НИЖНЕКАМСК / СЮЮМБИКЕ, 7</span>
         </div>
-        <div className="hero-stage">
-          <h1 className="club-title" id="hero-title">
-            <span>BIG</span>
-            <span>
-              BANG<span className="club-title-dot">.</span>
-            </span>
-            <span className="sr-only">
-              {" "}
-              club — барбершоп и тату в Нижнекамске
-            </span>
-          </h1>
-          <div className="hero-portrait">
-            <EditorialImage
-              name="hero-desktop"
-              fallback="atmosphere"
-              alt="Мужская стрижка и оформление бороды"
-              width={1120}
-              height={1400}
-              eager
-            />
-          </div>
-          <div className="hero-caption">
-            <p>
-              Стрижём. Бьём тату.
-              <br />
-              Собираем своих с 2019 года.
-            </p>
-            <Button href={booking} target="_blank" rel="noopener noreferrer">
-              Записаться в клуб
-            </Button>
-          </div>
-          <a className="hero-club-photo" href={url("nac/")}>
-            <img
-              src={url("images/original/hall.webp")}
-              alt="Зона отдыха в BIG BANG club"
-              width={1000}
-              height={1333}
-            />
-            <span>
-              МЕСТО ДЛЯ СВОИХ <Arrow diagonal />
-            </span>
+        <h1 className="poster-title" id="hero-title">
+          BIG BANG<span className="sr-only"> club — барбершоп и тату в Нижнекамске</span>
+        </h1>
+        <div className="poster-spread">
+          <a className="poster-room" href={url("nac/")}>
+            <img src={url("images/original/hall.webp")} alt="Кожаные диваны, красный ковёр и графика на стенах BIG BANG" width={1000} height={1333} fetchPriority="high" />
+            <span className="poster-room-label">ЗАХОДИ. ТЫ К СВОИМ. <Arrow diagonal /></span>
           </a>
+          <div className="poster-side">
+            <div className="poster-statement">
+              <span className="eyebrow">ОДНО МЕСТО. РАЗНЫЙ ПОЧЕРК.</span>
+              <p>СТРИЖЁМ.<br />БЬЁМ ТАТУ.<br /><span>ЗНАКОМИМСЯ.</span></p>
+            </div>
+            <a className="poster-tattoo" href={url("tattoo/")}>
+              <EditorialImage name="service-tattoo" fallback="interior" alt="Тату-машинка и расходные материалы — иллюстрация направления" width={800} height={1000} eager />
+              <span>ТВОЯ ИДЕЯ. НАШИ РУКИ. <Arrow diagonal /></span>
+            </a>
+          </div>
         </div>
-        <div className="hero-footnote">
-          <a href="#directions">
-            ЗАГЛЯНИ ВНУТРЬ <span aria-hidden="true">↓</span>
-          </a>
-          <span>СТРИЖКИ / БОРОДА / ТАТУ / ПИРСИНГ</span>
-          <span>10:00–21:00</span>
+        <div className="poster-booking">
+          <p>Новая стрижка. Первая тату.<br />Или просто снова к своему мастеру.</p>
+          <a className="poster-tattoo-link" href={telegram} target="_blank" rel="noopener noreferrer">Обсудить тату <Arrow diagonal /></a>
+          <Button className="dark" href={booking} target="_blank" rel="noopener noreferrer">Записаться на стрижку</Button>
+        </div>
+      </section>
+
+      <section className="work-spread section" aria-labelledby="work-title">
+        <div className="work-intro" data-reveal>
+          <span className="eyebrow">ИЗ КРЕСЛА BIG BANG</span>
+          <h2 id="work-title">ХОРОШО<br /> СИДИТ.</h2>
+          <p>Форма, контур, детали.<br />Стрижки из жизни клуба.</p>
+          <a className="text-link" href={url("barbershop/")}>В барбершоп <Arrow diagonal /></a>
+        </div>
+        <figure className="work-shot" data-reveal>
+          <img src={url("images/original/work.webp")} alt="Мужская стрижка: короткие виски и объём сверху" width={720} height={960} loading="lazy" />
+          <figcaption><span>01 / ФОРМА</span><span>BIG BANG CLUB</span></figcaption>
+        </figure>
+        <figure className="work-shot work-shot-offset" data-reveal>
+          <img src={url("images/original/detail.webp")} alt="Текстурная мужская стрижка из фотоматериалов клуба" width={720} height={960} loading="lazy" />
+          <figcaption><span>02 / ТЕКСТУРА</span><span>BIG BANG CLUB</span></figcaption>
+        </figure>
+      </section>
+
+      <section className="home-team section">
+        <div className="team-heading" data-reveal>
+          <div>
+            <span className="eyebrow">БАРБЕРЫ И ТАТУ-МАСТЕРА</span>
+            <h2>СВОИ<br /><span>ЛЮДИ.</span></h2>
+          </div>
+          <div>
+            <p>У каждого свой почерк.<br />У тебя — свой мастер.</p>
+            <a className="text-link" href={url("mastera/")}>Вся команда <Arrow diagonal /></a>
+          </div>
+        </div>
+        <div className="home-team-pairs">
+          <Team people={barbers.slice(0, 2)} />
+          <Team people={tattooArtists.slice(0, 2)} contact={telegram} />
         </div>
       </section>
 
       <ServiceExplorer />
+
+      <ClubPrices />
 
       <section className="club-space">
         <div className="space-heading">
@@ -313,31 +316,6 @@ export function Home() {
             </a>
           </div>
         </div>
-      </section>
-
-      <ClubPrices />
-
-      <section className="home-team section">
-        <div className="team-heading" data-reveal>
-          <div>
-            <h2>
-              БАРБЕРЫ
-              <br />
-              <span>КЛУБА.</span>
-            </h2>
-          </div>
-          <div>
-            <p>
-              Те самые люди по ту сторону зеркала.
-              <br />
-              Выбирай мастера, с которым на одной волне.
-            </p>
-            <a className="text-link" href={url("mastera/")}>
-              Барберы и тату-мастера <Arrow diagonal />
-            </a>
-          </div>
-        </div>
-        <Team people={barbers.slice(0, 4)} />
       </section>
 
       <section className="academy-banner">

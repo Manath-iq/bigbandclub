@@ -13,6 +13,7 @@ import {
   Tattoo,
 } from "./pages/InnerPages";
 import { base } from "./data/site";
+import "./styles/club-pages.css";
 
 export const pages = [
   {
@@ -128,7 +129,7 @@ export function App({ pathname }: { pathname: string }) {
 
   return (
     <div ref={container}>
-      <Layout>
+      <Layout pagePath={page.path}>
         <Page />
       </Layout>
     </div>

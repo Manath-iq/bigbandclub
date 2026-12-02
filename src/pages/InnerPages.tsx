@@ -26,6 +26,7 @@ export function PageIntro({
   image,
   imageAlt = label,
   fallback = "atmosphere",
+  original,
 }: {
   label: string;
   title: ReactNode;
@@ -33,26 +34,31 @@ export function PageIntro({
   image?: string;
   imageAlt?: string;
   fallback?: string;
+  original?: string;
 }) {
   return (
-    <section className={`page-intro ${image ? "with-image" : ""}`}>
-      <div className="page-intro-copy">
+    <section className={`page-intro ${image || original ? "with-image" : "type-intro"}`} data-edition={label}>
+      <div className="intro-topline">
         <a className="breadcrumb" href={url()}>
           ГЛАВНАЯ <span>/</span> {label}
         </a>
-        <h1>{title}</h1>
+        <span>BIG BANG CLUB / НИЖНЕКАМСК</span>
+      </div>
+      <h1 data-reveal>{title}</h1>
+      <div className="page-intro-copy">
         <div className="page-intro-description">{children}</div>
       </div>
-      {image ? (
+      {image || original ? (
         <div className="page-intro-image">
-          <EditorialImage
-            name={image}
+          {original ? <img src={url(`images/original/${original}.webp`)} alt={imageAlt} width={1000} height={1333} fetchPriority="high" /> : <EditorialImage
+            name={image!}
             fallback={fallback}
             alt={imageAlt}
             width={1000}
             height={1200}
             eager
-          />
+          />}
+          <span className="intro-photo-label">{label} / BIG BANG</span>
         </div>
       ) : null}
     </section>
@@ -71,7 +77,7 @@ export function Barbershop() {
             <em>БОРОДА.</em>
           </>
         }
-        image="service-haircut"
+        original="work"
         imageAlt="Мужская стрижка с плавным переходом у виска и затылка"
         fallback="work"
       >
@@ -103,15 +109,16 @@ export function Barbershop() {
             height={1400}
           />
         </div>
-        <EditorialImage
-          name="tools-wide"
+        <img
+          src={url("images/original/lounge.webp")}
           className="barbershop-tools"
-          alt="Машинка для стрижки, расчёска, полотенце и банка стайлинга"
+          alt="Инструменты на рабочем месте в клубе"
           width={1664}
           height={936}
+          loading="lazy"
         />
       </section>
-      <section className="section soft-section">
+      <section className="section soft-section people-section">
         <SectionHeading number="02" label="ТВОЙ МАСТЕР">
           НАЙДИ СВОЕГО.
         </SectionHeading>
@@ -187,7 +194,7 @@ export function Tattoo() {
           рассчитывается индивидуально.
         </p>
       </section>
-      <section className="section soft-section">
+      <section className="section soft-section people-section tattoo-people">
         <SectionHeading number="02" label="КОМАНДА ТАТУ">
           РАЗНЫЙ ПОЧЕРК.
           <br />
@@ -343,14 +350,15 @@ export function Masters() {
           Разные истории, стили и техники. Общее — любовь к своему делу и
           внимание к человеку в кресле.
         </p>
+        <div className="team-jump-links"><a href="#barbers">Барберы <Arrow diagonal /></a><a href="#tattoo-artists">Тату-мастера <Arrow diagonal /></a></div>
       </PageIntro>
-      <section className="section">
+      <section className="section people-section" id="barbers">
         <SectionHeading number="01" label="БАРБЕРИНГ">
           ТОЧНОСТЬ В КАЖДОЙ ЛИНИИ.
         </SectionHeading>
         <Team people={barbers} />
       </section>
-      <section className="section soft-section">
+      <section className="section soft-section people-section tattoo-people" id="tattoo-artists">
         <SectionHeading number="02" label="ТАТУ">
           СВОЙ ПОЧЕРК.
         </SectionHeading>
@@ -372,8 +380,8 @@ export function About() {
             <em>СВОИ ЛЮДИ.</em>
           </>
         }
-        image="about-club"
-        fallback="club"
+        original="hall"
+        imageAlt="Зона отдыха и настенная графика BIG BANG club"
       >
         <p>
           BIG BANG club — барбершоп и тату-студия в Нижнекамске. С 2019 года
@@ -402,6 +410,10 @@ export function About() {
           </p>
         </div>
       </section>
+      <div className="club-contact-sheet">
+        <figure><img src={url("images/original/club-detail.webp")} alt="Кресло и зеркало в рабочей зоне клуба" width={1000} height={1333} loading="lazy" /><figcaption>01 / ПО ТУ СТОРОНУ ЗЕРКАЛА</figcaption></figure>
+        <figure><img src={url("images/original/lounge.webp")} alt="Рабочий стол с инструментами барбера" width={1800} height={1350} loading="lazy" /><figcaption>02 / ВСЁ ПОД РУКОЙ</figcaption></figure>
+      </div>
       <div className="about-gallery">
         <img
           src={url("images/original/interior.webp")}
@@ -496,9 +508,8 @@ export function Education() {
             <em>СВОИМИ РУКАМИ.</em>
           </>
         }
-        image="education-wide"
-        imageAlt="Тренировочная голова, расчёски и ножницы для барберинга"
-        fallback="anatoly"
+        original="lounge"
+        imageAlt="Инструменты барберов BIG BANG на рабочем столе"
       >
         <p>
           Начни с интереса. Всё остальное — теория, практика и работа рядом с
@@ -515,6 +526,7 @@ export function Education() {
         <div className="courses-grid">
           {courses.map((course, index) => (
             <article className="course" key={course.title}>
+              <div className="course-cover"><EditorialImage name={index === 0 ? "education-wide" : "service-tattoo"} fallback="lounge" alt={index === 0 ? "Учебные инструменты для барберинга — иллюстрация" : "Тату-машинка — иллюстрация направления обучения"} width={1000} height={750} /><span aria-hidden="true">0{index + 1}</span></div>
               <span className="eyebrow">
                 0{index + 1} / {course.hours}
               </span>

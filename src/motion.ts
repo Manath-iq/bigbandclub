@@ -7,26 +7,20 @@ export function initializeMotion(root: HTMLElement) {
   const media = gsap.matchMedia();
   media.add("(prefers-reduced-motion: no-preference)", () => {
     const context = gsap.context(() => {
-      if (root.querySelector(".club-hero")) {
+      if (root.querySelector(".poster-hero")) {
         gsap
           .timeline({ defaults: { ease: "power3.out" } })
-          .from(".club-title > span:not(.sr-only)", {
-            y: 65,
+          .from(".poster-title", {
+            y: 30,
             opacity: 0,
-            duration: 1,
-            stagger: 0.1,
+            duration: 0.7,
           })
           .from(
-            ".hero-portrait",
-            { opacity: 0, scale: 1.06, duration: 1.15 },
+            ".poster-room, .poster-side",
+            { opacity: 0, y: 25, duration: 0.8, stagger: 0.12 },
             0.15,
           )
-          .from(".hero-caption", { y: 20, opacity: 0, duration: 0.55 }, 0.45)
-          .from(
-            ".hero-club-photo",
-            { y: 40, rotation: -5, opacity: 0, duration: 0.8 },
-            0.5,
-          );
+          .from(".poster-booking", { y: 12, opacity: 0, duration: 0.5 }, 0.4);
       }
 
       gsap.utils.toArray<HTMLElement>("[data-reveal]").forEach((element) => {

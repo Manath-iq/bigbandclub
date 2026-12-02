@@ -1,0 +1,242 @@
+/* Club editions: shared poster typography, photographic spreads and quiet price lists. */
+.desktop-nav a[aria-current="page"]::after {
+  transform: scaleX(1);
+}
+.mobile-menu nav a[aria-current="page"] {
+  color: var(--red);
+}
+.inner-page .page-intro {
+  display: grid;
+  grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr);
+  gap: 32px 7%;
+  padding: 28px var(--gutter) 65px;
+  background: var(--red);
+  color: var(--ink);
+  align-items: start;
+}
+.intro-topline {
+  grid-column: 1 / -1;
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 24px;
+  padding-bottom: 20px;
+  border-bottom: 1px solid #15151555;
+  font-size: 9px;
+  letter-spacing: 0.06em;
+}
+.intro-topline .breadcrumb { margin: 0; }
+.intro-topline .breadcrumb > span { color: var(--ink); }
+.inner-page .page-intro h1 {
+  grid-column: 1 / -1;
+  margin: 0;
+  font-size: clamp(2.5rem, 1rem + 5.2vw, 6.25rem);
+  font-weight: 800;
+  line-height: 1.08;
+  letter-spacing: -0.055em;
+  overflow-wrap: normal;
+}
+.inner-page .page-intro h1 em {
+  color: var(--ink);
+  font-weight: 350;
+}
+.inner-page .page-intro-copy { align-self: end; padding-bottom: 12px; }
+.inner-page .page-intro-description p {
+  color: var(--ink);
+  max-width: 430px;
+  font-size: 16px;
+  margin-bottom: 25px;
+}
+.inner-page .page-intro .button {
+  color: var(--paper);
+  background: var(--ink);
+}
+.inner-page .page-intro .button:hover { background: #333; }
+.inner-page .page-intro-image {
+  position: relative;
+  height: auto;
+  aspect-ratio: 1.45;
+  overflow: hidden;
+  background: #292926;
+}
+.inner-page .page-intro-image img {
+  height: 100%;
+  width: 100%;
+  object-fit: cover;
+  object-position: 50% 12%;
+  filter: none;
+}
+.intro-photo-label {
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  background: var(--ink);
+  color: var(--paper);
+  padding: 12px 18px;
+  font-size: 9px;
+  letter-spacing: 0.06em;
+}
+.inner-page .type-intro {
+  padding-bottom: 80px;
+}
+.inner-page .page-intro[data-edition="ТАТУ"] {
+  background: var(--ink);
+  color: var(--paper);
+}
+.inner-page .page-intro[data-edition="ТАТУ"] h1 em {
+  color: var(--red);
+}
+.inner-page .page-intro[data-edition="ТАТУ"] .page-intro-description p,
+.inner-page .page-intro[data-edition="ТАТУ"] .breadcrumb > span {
+  color: var(--paper);
+}
+.inner-page .page-intro[data-edition="ТАТУ"] .intro-topline {
+  border-color: #ffffff40;
+}
+.inner-page .page-intro[data-edition="ТАТУ"] .button {
+  background: var(--red);
+  color: var(--ink);
+}
+.inner-page .page-intro[data-edition="ПИРСИНГ"],
+.inner-page .page-intro[data-edition="УДАЛЕНИЕ ТАТУ"] {
+  background: var(--paper);
+  border-bottom: 1px solid var(--line);
+}
+.inner-page .page-intro[data-edition="ПИРСИНГ"] h1 em,
+.inner-page .page-intro[data-edition="УДАЛЕНИЕ ТАТУ"] h1 em {
+  color: #b72b1e;
+}
+.inner-page .type-intro .page-intro-copy { grid-column: 2; }
+.inner-page .section-heading h2 {
+  font-size: clamp(1.8rem, 1rem + 2.8vw, 4rem);
+  max-width: 1000px;
+}
+.inner-page .section-heading .eyebrow {
+  padding-bottom: 16px;
+  border-bottom: 1px solid var(--line);
+}
+.inner-page .section-heading > div { width: 100%; }
+.inner-page .people-section {
+  background: var(--ink);
+  color: var(--paper);
+  --muted: #b3b3a9;
+  --line: #454540;
+}
+.inner-page .people-section .person-photo { background: #bfc0b6; }
+.inner-page .tattoo-people .person-photo { background: #de8172; }
+.inner-page .people-section .person-caption h3 {
+  font-family: var(--display);
+  font-size: 18px;
+  letter-spacing: -0.04em;
+}
+.inner-page .people-section .team-grid { gap: 45px 24px; }
+.inner-page .faq-section { background: #dcdcd5; }
+.inner-page .faq-section .section-heading h2 { font-size: clamp(1.6rem, 1rem + 2vw, 3rem); }
+.inner-page .split-text { align-items: start; }
+.inner-page .split-text h2 { font-size: clamp(1.6rem, 1rem + 2.6vw, 3.8rem); }
+.inner-page .split-text em { color: #b72b1e; }
+.team-jump-links { display: flex; flex-wrap: wrap; gap: 20px; }
+.team-jump-links a {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 25px;
+  min-height: 48px;
+  border-bottom: 1px solid;
+  font-size: 14px;
+}
+.club-contact-sheet {
+  display: grid;
+  grid-template-columns: 1fr 1.2fr;
+  gap: 35px;
+  margin: 0 var(--gutter) 100px;
+}
+.club-contact-sheet figure:last-child { padding-top: 85px; }
+.club-contact-sheet img {
+  width: 100%;
+  aspect-ratio: 1;
+  object-fit: cover;
+}
+.club-contact-sheet figcaption { font-size: 10px; padding-top: 16px; }
+.inner-page .about-gallery { background: var(--red); }
+.inner-page .about-gallery em,
+.inner-page .about-gallery p { color: var(--ink); }
+.inner-page .courses-grid { gap: 40px; }
+.inner-page .course { padding: 0 0 32px; background: transparent; }
+.course-cover {
+  position: relative;
+  aspect-ratio: 1.6;
+  overflow: hidden;
+  background: var(--ink);
+  margin-bottom: 28px;
+}
+.course-cover img { width: 100%; height: 100%; object-fit: cover; filter: grayscale(1); }
+.course-cover > span {
+  position: absolute;
+  bottom: 0;
+  right: 0;
+  padding: 14px 20px;
+  font-family: var(--display);
+  font-size: 40px;
+  line-height: 1;
+  font-weight: 800;
+  color: var(--ink);
+  background: var(--red);
+}
+.inner-page .legal-page { max-width: 100%; }
+.inner-page .legal-page h1 { max-width: 1000px; }
+.inner-page .legal-page p { max-width: 720px; }
+.inner-page .legal-page .breadcrumb { border-bottom: 2px solid var(--red); padding-bottom: 16px; }
+.footer { border-top: 8px solid var(--red); }
+.footer-directions {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 30px;
+  margin-bottom: 40px;
+}
+.footer-directions a {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 12px;
+  align-items: center;
+  padding: 24px;
+  background: #252523;
+  font-size: clamp(1rem, 0.7rem + 1vw, 1.7rem);
+}
+.footer-directions a > span { grid-column: 1 / -1; font-size: 9px; color: #b3b3a9; letter-spacing: 0.08em; }
+.footer-directions a:hover { background: #343430; }
+.footer-wordmark { color: var(--red); }
+.mobile-menu .menu-content { min-height: 100%; }
+.mobile-menu nav { gap: 0; }
+.mobile-menu nav a { padding-block: 14px; border-bottom: 1px solid #ffffff24; }
+.mobile-menu .menu-top { color: var(--red); }
+@media (max-width: 1100px) {
+  .desktop-nav { gap: 16px; font-size: 11px; }
+  .inner-page .page-intro { column-gap: 5%; }
+  .inner-page .page-intro-description p { font-size: 14px; }
+}
+@media (max-width: 760px) {
+  .inner-page .page-intro { grid-template-columns: 1fr; gap: 26px; padding: 22px var(--gutter) 38px; }
+  .intro-topline { font-size: 8px; padding-bottom: 15px; }
+  .intro-topline > span { display: none; }
+  .inner-page .page-intro h1 { font-size: clamp(1.55rem, 0.6rem + 5vw, 3.8rem); line-height: 1.16; }
+  .inner-page .page-intro-image { grid-row: 3; aspect-ratio: 1.4; }
+  .inner-page .page-intro-copy { padding: 0; }
+  .inner-page .type-intro .page-intro-copy { grid-column: 1; }
+  .inner-page .page-intro-description p { font-size: 14px; margin-bottom: 22px; }
+  .inner-page .page-intro .button { width: 100%; gap: 15px; }
+  .inner-page .type-intro { padding-bottom: 45px; }
+  .inner-page .section-heading h2 { font-size: clamp(1.5rem, 0.8rem + 3.6vw, 2.5rem); }
+  .inner-page .people-section .team-grid { gap: 30px 16px; }
+  .inner-page .people-section .person-caption h3 { font-size: 14px; }
+  .inner-page .split-text h2 { font-size: clamp(1.5rem, 0.8rem + 3.5vw, 2.5rem); }
+  .club-contact-sheet { gap: 16px; margin-bottom: 55px; }
+  .club-contact-sheet figure:last-child { padding-top: 40px; }
+  .club-contact-sheet img { aspect-ratio: 3 / 4; }
+  .club-contact-sheet figcaption { font-size: 8px; line-height: 1.5; }
+  .inner-page .courses-grid { gap: 45px; }
+  .inner-page .course { padding: 0; }
+  .inner-page .legal-page h1 { font-size: clamp(1.8rem, 1rem + 3vw, 3rem); }
+  .footer-directions { grid-template-columns: 1fr; gap: 12px; margin-bottom: 30px; }
+  .footer-directions a { padding: 20px; }
+}

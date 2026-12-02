@@ -12,7 +12,7 @@ const navigation = [
   ["nac/", "О клубе"],
 ];
 
-export function Layout({ children }: { children: ReactNode }) {
+export function Layout({ children, pagePath }: { children: ReactNode; pagePath: string }) {
   const menu = useRef<HTMLDialogElement>(null);
   const toggle = useRef<HTMLButtonElement>(null);
   const [showBooking, setShowBooking] = useState(false);
@@ -25,7 +25,10 @@ export function Layout({ children }: { children: ReactNode }) {
     });
     observer.observe(intro);
     return () => observer.disconnect();
-  }, []);
+  }, [pagePath]);
+
+  const tattooBooking = ["/tattoo/", "/piercing/", "/removal/", "/obuchenie/"].includes(pagePath);
+  const contact = tattooBooking ? telegram : booking;
 
   function openMenu() {
     menu.current?.showModal();
@@ -57,10 +60,9 @@ export function Layout({ children }: { children: ReactNode }) {
           />
         </a>
         <nav className="desktop-nav" aria-label="Основная навигация">
-          <a href={url("barbershop/")}>Барбершоп</a>
-          <a href={url("tattoo/")}>Тату и пирсинг</a>
-          <a href={url("mastera/")}>Мастера</a>
-          <a href={url("obuchenie/")}>Обучение</a>
+          {navigation.filter(([path]) => path !== "removal/").map(([path, label]) => (
+            <a key={path} href={url(path)} aria-current={pagePath === `/${path}` ? "page" : undefined}>{label}</a>
+          ))}
         </nav>
         <div className="header-actions">
           <a className="header-location" href={url("#contacts")}>
@@ -68,7 +70,7 @@ export function Layout({ children }: { children: ReactNode }) {
           </a>
           <Button
             className="small dark"
-            href={booking}
+            href={contact}
             target="_blank"
             rel="noopener noreferrer"
           >
@@ -113,7 +115,7 @@ export function Layout({ children }: { children: ReactNode }) {
               Главная
             </a>
             {navigation.map(([path, label]) => (
-              <a key={path} href={url(path)} onClick={closeMenu}>
+              <a key={path} href={url(path)} onClick={closeMenu} aria-current={pagePath === `/${path}` ? "page" : undefined}>
                 {label}
               </a>
             ))}
@@ -124,7 +126,7 @@ export function Layout({ children }: { children: ReactNode }) {
           <a href="tel:+79179007949">{phone}</a>
         </div>
       </dialog>
-      <main id="main">{children}</main>
+      <main id="main" className={pagePath === "/" ? "home-page" : "inner-page"}>{children}</main>
       <footer id="contacts" className="footer">
         <div className="footer-top">
           <span className="eyebrow">НЕ ОТКЛАДЫВАЙ НА ПОТОМ</span>
@@ -142,6 +144,10 @@ export function Layout({ children }: { children: ReactNode }) {
               ЗАПИСАТЬСЯ <Arrow diagonal />
             </a>
           </h2>
+        </div>
+        <div className="footer-directions">
+          <a href={booking} target="_blank" rel="noopener noreferrer"><span>01 / БАРБЕРШОП</span>Выбрать время <Arrow diagonal /></a>
+          <a href={telegram} target="_blank" rel="noopener noreferrer"><span>02 / ТАТУ И ПИРСИНГ</span>Обсудить идею <Arrow diagonal /></a>
         </div>
         <div className="contact-grid">
           <div>
@@ -177,7 +183,7 @@ export function Layout({ children }: { children: ReactNode }) {
           <span>© {new Date().getFullYear()} BIG BANG club</span>
           <a href={url("regulation.html")}>Политика конфиденциальности</a>
           <a href={url("consent.html")}>Обработка данных</a>
-          <a href={url("nac/")}>О клубе ↗</a>
+          <a href={url("removal/")}>Удаление тату ↗</a>
         </div>
         <p className="legal-caption">
           ИП Макаров Владислав Валерьевич · ИНН 165126388127 · ОГРНИП
@@ -190,11 +196,11 @@ export function Layout({ children }: { children: ReactNode }) {
       {showBooking ? (
         <a
           className="mobile-booking"
-          href={booking}
+          href={contact}
           target="_blank"
           rel="noopener noreferrer"
         >
-          Выбрать время <Arrow diagonal />
+          {tattooBooking ? "Написать в клуб" : "Выбрать время"} <Arrow diagonal />
         </a>
       ) : null}
     </>
