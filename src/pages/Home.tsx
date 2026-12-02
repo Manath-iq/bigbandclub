@@ -183,7 +183,6 @@ function ClubPrices() {
               onClick={() => setActive(index)}
             >
               {item.name}
-              <span>0{index + 1}</span>
             </button>
           ))}
         </div>
@@ -247,9 +246,6 @@ export function Home() {
               Записаться в клуб
             </Button>
           </div>
-          <span className="hero-vertical" aria-hidden="true">
-            BE YOURSELF. / BIG BANG CLUB
-          </span>
           <a className="hero-club-photo" href={url("nac/")}>
             <img
               src={url("images/original/hall.webp")}
@@ -261,7 +257,6 @@ export function Home() {
               МЕСТО ДЛЯ СВОИХ <Arrow diagonal />
             </span>
           </a>
-          <span className="hero-edition">СТИЛЬ НЕ ПО ШАБЛОНУ.</span>
         </div>
         <div className="hero-footnote">
           <a href="#directions">
@@ -271,13 +266,6 @@ export function Home() {
           <span>10:00–21:00</span>
         </div>
       </section>
-
-      <div className="club-ribbon" aria-hidden="true">
-        <div>
-          БЫТЬ СОБОЙ <span>×</span> BIG BANG CLUB <span>×</span> БЫТЬ СОБОЙ{" "}
-          <span>×</span> BIG BANG CLUB <span>×</span>
-        </div>
-      </div>
 
       <ServiceExplorer />
 
@@ -320,14 +308,10 @@ export function Home() {
               встречается с тату-культурой, а знакомство с мастером не
               заканчивается у зеркала.
             </p>
-            <p>Приходи с идеей. Или просто заходи — разберёмся вместе.</p>
             <a className="text-link" href={url("nac/")}>
               Познакомиться с клубом <Arrow diagonal />
             </a>
           </div>
-        </div>
-        <div className="space-sign" aria-hidden="true">
-          СЮЮМБИКЕ, 7. BIG BANG.
         </div>
       </section>
 
@@ -336,11 +320,10 @@ export function Home() {
       <section className="home-team section">
         <div className="team-heading" data-reveal>
           <div>
-            <span className="eyebrow">ЗНАКОМЬСЯ</span>
             <h2>
-              НАШИ.
+              БАРБЕРЫ
               <br />
-              <span>ТВОИ.</span>
+              <span>КЛУБА.</span>
             </h2>
           </div>
           <div>

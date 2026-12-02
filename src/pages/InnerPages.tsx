@@ -66,9 +66,9 @@ export function Barbershop() {
         label="БАРБЕРШОП"
         title={
           <>
-            ФОРМА.
+            СТРИЖКИ.
             <br />
-            <em>ХАРАКТЕР.</em>
+            <em>БОРОДА.</em>
           </>
         }
         image="service-haircut"
@@ -91,8 +91,8 @@ export function Barbershop() {
           <div>
             <PriceList services={barberServices} />
             <p className="fine-print">
-              Цена зависит от категории мастера. Актуальная стоимость и доступное
-              время указаны в онлайн-записи.
+              Цена зависит от категории мастера. Актуальная стоимость и
+              доступное время указаны в онлайн-записи.
             </p>
           </div>
           <EditorialImage

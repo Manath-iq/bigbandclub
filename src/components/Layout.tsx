@@ -64,7 +64,6 @@ export function Layout({ children }: { children: ReactNode }) {
         </nav>
         <div className="header-actions">
           <a className="header-location" href={url("#contacts")}>
-            <span className="location-dot" />
             Нижнекамск<span className="location-address">Сююмбике, 7</span>
           </a>
           <Button
@@ -185,7 +184,7 @@ export function Layout({ children }: { children: ReactNode }) {
           319169000074752
         </p>
         <div className="footer-wordmark" aria-hidden="true">
-          BIG BANG<span>CLUB</span>
+          BIG BANG
         </div>
       </footer>
       {showBooking ? (
