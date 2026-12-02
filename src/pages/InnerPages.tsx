@@ -4,6 +4,7 @@ import {
   Button,
   EditorialImage,
   PriceList,
+  Plus,
   SectionHeading,
   Team,
 } from "../components/ui";
@@ -560,9 +561,7 @@ export function Faq({ items }: { items: string[][] }) {
         <details key={question}>
           <summary>
             {question}
-            <span className="plus" aria-hidden="true">
-              +
-            </span>
+            <Plus />
           </summary>
           <p>{answer}</p>
         </details>

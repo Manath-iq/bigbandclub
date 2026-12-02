@@ -20,6 +20,14 @@ export function Arrow({ diagonal = false }: { diagonal?: boolean }) {
   );
 }
 
+export function Plus() {
+  return (
+    <svg className="plus" width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+      <path d="M12 5v14M5 12h14" stroke="currentColor" strokeWidth="1.5" />
+    </svg>
+  );
+}
+
 export function Button({
   children,
   className = "",
@@ -126,14 +134,12 @@ export function PriceList({
             </span>
             <span className="price-name">{service.name}</span>
             <span className="price-value">{service.price}</span>
-            <span className="plus" aria-hidden="true">
-              +
-            </span>
+            <Plus />
           </summary>
           <div className="price-description">
             <p>{service.description}</p>
             <a href={contact} target="_blank" rel="noopener noreferrer">
-              Записаться ↗
+              Записаться <Arrow diagonal />
             </a>
           </div>
         </details>
@@ -177,7 +183,7 @@ export function Team({
                 loading="lazy"
               />
               <span className="person-link" aria-hidden="true">
-                ↗
+                <Arrow diagonal />
               </span>
             </div>
             <div className="person-caption">

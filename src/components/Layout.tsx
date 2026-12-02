@@ -107,7 +107,9 @@ export function Layout({ children, pagePath }: { children: ReactNode; pagePath: 
               aria-label="Закрыть меню"
               onClick={closeMenu}
             >
-              ✕
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                <path d="m6 6 12 12M18 6 6 18" stroke="currentColor" strokeWidth="1.5" />
+              </svg>
             </button>
           </div>
           <nav aria-label="Мобильная навигация">
@@ -154,7 +156,7 @@ export function Layout({ children, pagePath }: { children: ReactNode; pagePath: 
             <span className="eyebrow">ЗАХОДИ</span>
             <a href={maps} target="_blank" rel="noopener noreferrer">
               Сююмбике, 7<br />
-              Нижнекамск ↗
+              Нижнекамск <Arrow diagonal />
             </a>
           </div>
           <div>
@@ -162,14 +164,14 @@ export function Layout({ children, pagePath }: { children: ReactNode; pagePath: 
             <a href="tel:+79179007949">{phone}</a>
             <div className="socials">
               <a href={telegram} target="_blank" rel="noopener noreferrer">
-                Telegram ↗
+                Telegram <Arrow diagonal />
               </a>
               <a
                 href="https://vk.com/big_bang.club"
                 target="_blank"
                 rel="noopener noreferrer"
               >
-                ВКонтакте ↗
+                ВКонтакте <Arrow diagonal />
               </a>
             </div>
           </div>
@@ -183,7 +185,7 @@ export function Layout({ children, pagePath }: { children: ReactNode; pagePath: 
           <span>© {new Date().getFullYear()} BIG BANG club</span>
           <a href={url("regulation.html")}>Политика конфиденциальности</a>
           <a href={url("consent.html")}>Обработка данных</a>
-          <a href={url("removal/")}>Удаление тату ↗</a>
+          <a href={url("removal/")}>Удаление тату <Arrow diagonal /></a>
         </div>
         <p className="legal-caption">
           ИП Макаров Владислав Валерьевич · ИНН 165126388127 · ОГРНИП

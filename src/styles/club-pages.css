@@ -1,4 +1,17 @@
 /* Club editions: shared poster typography, photographic spreads and quiet price lists. */
+.contact-grid a > .arrow,
+.footer-bottom a > .arrow,
+.price-description a > .arrow {
+  display: inline-block;
+  width: 1em;
+  height: 1em;
+  vertical-align: -0.1em;
+  margin-left: 0.3em;
+}
+.menu-close {
+  display: grid;
+  place-items: center;
+}
 .desktop-nav a[aria-current="page"]::after {
   transform: scaleX(1);
 }
